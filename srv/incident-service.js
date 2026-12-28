@@ -22,7 +22,8 @@ export default class IncidentService extends cds.ApplicationService {
       const { text, top } = req.data
       if (!text?.trim()) return req.reject(400, 'Enter a text to search for.')
       if (cds.db.kind !== 'hana') return req.reject(501, 'Semantic search requires SAP HANA. Use the hybrid profile.')
-      return findSimilarIncidents(text, top)
+      const found = await findSimilarIncidents(text, top)
+      return found.map(({ ID, title, resolution, score }) => ({ ID, title, resolution, score }))
     })
 
     // Generates and saves the suggestion of an active incident

@@ -1,0 +1,69 @@
+[
+  {
+    "title": "Supplier did not get paid",
+    "description": "The supplier is in the exception list of the last payment run.",
+    "expected": [
+      "00000000-0000-4000-8000-000000000012"
+    ]
+  },
+  {
+    "title": "Goods receipt not possible",
+    "description": "Since the month changed, posting material that arrived gives a date error.",
+    "expected": [
+      "00000000-0000-4000-8000-000000000006",
+      "00000000-0000-4000-8000-000000000010"
+    ]
+  },
+  {
+    "title": "Approval app is missing",
+    "description": "A colleague sees the tile in the launchpad but this user does not.",
+    "expected": [
+      "00000000-0000-4000-8000-000000000021"
+    ]
+  },
+  {
+    "title": "Slow custom report",
+    "description": "The trace shows the same SELECT executed once for each order item.",
+    "expected": [
+      "00000000-0000-4000-8000-000000000015",
+      "00000000-0000-4000-8000-000000000020"
+    ]
+  },
+  {
+    "title": "Invoice without accounting document",
+    "description": "The billing document was saved but the revenue account could not be determined.",
+    "expected": [
+      "00000000-0000-4000-8000-000000000005"
+    ]
+  },
+  {
+    "title": "Dump OBJECTS_OBJREF_NOT_ASSIGNED",
+    "description": "The custom report dumps because a method is called with an initial object reference.",
+    "expected": []
+  },
+  {
+    "title": "Dump SAPSQL_ARRAY_INSERT_DUPREC",
+    "description": "A custom program dumps when it inserts records that already exist in the table.",
+    "expected": []
+  },
+  {
+    "title": "Supplier was paid twice",
+    "description": "The same supplier invoice was paid in two different payment runs.",
+    "expected": []
+  },
+  {
+    "title": "Goods receipt posted in the wrong plant",
+    "description": "The user selected the wrong plant and now the stock is in the wrong location.",
+    "expected": []
+  },
+  {
+    "title": "Fiori app shows a blank page",
+    "description": "The app opens but stays white. The browser console shows a syntax error in a custom controller.",
+    "expected": []
+  },
+  {
+    "title": "IDoc in status 03 but not received",
+    "description": "The outbound IDoc was sent, but the partner says that no file arrived.",
+    "expected": []
+  }
+]

@@ -15,6 +15,7 @@ async function findSimilarIncidents(text, top, excludeID = '') {
     SELECT TOP ${limit}
            I.ID         AS "ID",
            I.TITLE      AS "title",
+           TO_NVARCHAR(I.DESCRIPTION) AS "description",
            I.RESOLUTION AS "resolution",
            COSINE_SIMILARITY(I.EMBEDDING, Q.VEC) AS "score"
       FROM BENE2ZI_KB_INCIDENTS AS I
