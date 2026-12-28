@@ -6,7 +6,7 @@ const MAX_TOP = 10
 const MAX_TEXT_LENGTH = 4000
 
 // Finds the resolved incidents closest in meaning to the given text
-async function findSimilarIncidents(text, top) {
+async function findSimilarIncidents(text, top, excludeID = '') {
   // TOP is validated as an integer from 1 to 10 before it enters the SQL
   const limit = Math.min(Math.max(Number.parseInt(top, 10) || DEFAULT_TOP, 1), MAX_TOP)
 
@@ -23,9 +23,10 @@ async function findSimilarIncidents(text, top) {
              FROM DUMMY ) AS Q
      WHERE I.STATUS = 'Resolved'
        AND I.EMBEDDING IS NOT NULL
+       AND I.ID <> ?
      ORDER BY "score" DESC`
 
-  return cds.run(sql, [text.slice(0, MAX_TEXT_LENGTH)])
+  return cds.run(sql, [text.slice(0, MAX_TEXT_LENGTH), excludeID])
 }
 
 export { findSimilarIncidents }

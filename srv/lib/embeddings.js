@@ -24,4 +24,4 @@ async function embedIncident(ID) {
   return true
 }
 
-export { embedIncident, EMBEDDING_MODEL }
+export { buildText, embedIncident, EMBEDDING_MODEL }

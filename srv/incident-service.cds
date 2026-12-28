@@ -3,7 +3,11 @@ using { bene2zi.kb as kb } from '../db/schema';
 // Exposes incidents without the technical vector column
 service IncidentService {
   @odata.draft.enabled
-  entity Incidents as projection on kb.Incidents excluding { embedding };
+  entity Incidents as projection on kb.Incidents excluding { embedding }
+    actions {
+      // Suggests a resolution based on similar resolved incidents
+      action suggestResolution() returns Incidents;
+    };
 
   type SimilarIncident {
     ID         : UUID;
