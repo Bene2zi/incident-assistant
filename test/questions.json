@@ -1,0 +1,65 @@
+[
+  {
+    "question": "Why is there nothing to pick for an order we entered last week?",
+    "expected": [
+      "00000000-0000-4000-8000-000000000001",
+      "00000000-0000-4000-8000-000000000002"
+    ]
+  },
+  {
+    "question": "We cannot post material receipts because the date is rejected",
+    "expected": [
+      "00000000-0000-4000-8000-000000000006",
+      "00000000-0000-4000-8000-000000000010"
+    ]
+  },
+  {
+    "question": "The system does not find any price for the item",
+    "expected": [
+      "00000000-0000-4000-8000-000000000003"
+    ]
+  },
+  {
+    "question": "Supplier did not get paid in the last payment run",
+    "expected": [
+      "00000000-0000-4000-8000-000000000012"
+    ]
+  },
+  {
+    "question": "My program is slow because it queries the database for each record",
+    "expected": [
+      "00000000-0000-4000-8000-000000000015",
+      "00000000-0000-4000-8000-000000000020"
+    ]
+  },
+  {
+    "question": "The program runs out of memory when I select too much data",
+    "expected": [
+      "00000000-0000-4000-8000-000000000018"
+    ]
+  },
+  {
+    "question": "A colleague sees the app but I do not",
+    "expected": [
+      "00000000-0000-4000-8000-000000000021"
+    ]
+  },
+  {
+    "question": "After the transport, users still do not see the new button",
+    "expected": [
+      "00000000-0000-4000-8000-000000000023"
+    ]
+  },
+  {
+    "question": "Messages from a new business partner are not processed",
+    "expected": [
+      "00000000-0000-4000-8000-000000000014"
+    ]
+  },
+  {
+    "question": "The invoice exists but accounting has no document",
+    "expected": [
+      "00000000-0000-4000-8000-000000000005"
+    ]
+  }
+]
