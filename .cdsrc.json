@@ -1,0 +1,20 @@
+{
+  "requires": {
+    "[development]": {
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "alice": {
+            "roles": [
+              "consultant",
+              "admin"
+            ]
+          }
+        }
+      }
+    },
+    "[production]": {
+      "auth": "xsuaa"
+    }
+  }
+}

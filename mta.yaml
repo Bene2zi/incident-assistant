@@ -1,0 +1,100 @@
+_schema-version: 3.3.0
+ID: incident-assistant
+version: 1.0.0
+description: "Incident assistant with semantic search and RAG"
+parameters:
+  enable-parallel-deployments: true
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm ci
+        - npx cds build --production
+        # The app router serves the UI from its resources folder
+        - rm -rf .deploy/app-router/resources
+        - cp -r app .deploy/app-router/resources
+        - find .deploy/app-router/resources -name '*.cds' -delete
+modules:
+  - name: incident-assistant-srv
+    type: nodejs
+    path: gen/srv
+    parameters:
+      instances: 1
+      memory: 256M
+      buildpack: nodejs_buildpack
+    build-parameters:
+      builder: npm-ci
+    provides:
+      - name: srv-api # required by consumers of CAP services (e.g. approuter)
+        properties:
+          srv-url: ${default-url}
+    requires:
+      - name: incident-assistant-auth
+      - name: incident-assistant-db
+      - name: incident-assistant-aicore
+
+  - name: incident-assistant-db-deployer
+    type: hdb
+    path: gen/db
+    parameters:
+      buildpack: nodejs_buildpack
+    requires:
+      - name: incident-assistant-db
+  - name: incident-assistant
+    type: approuter.nodejs
+    path: .deploy/app-router
+    parameters:
+      keep-existing-routes: true
+      disk-quota: 256M
+      memory: 256M
+    requires:
+      - name: srv-api
+        group: destinations
+        properties:
+          name: srv-api # must be used in xs-app.json as well
+          url: ~{srv-url}
+          forwardAuthToken: true
+          # An LLM call can take longer than the default of 30 seconds
+          timeout: 90000
+      - name: incident-assistant-auth
+    provides:
+      - name: app-api
+        properties:
+          app-protocol: ${protocol}
+          app-uri: ${default-uri}
+
+resources:
+  - name: incident-assistant-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+      config:
+        xsappname: incident-assistant-${org}-${space}
+        tenant-mode: dedicated
+        oauth2-configuration:
+          credential-types:
+            - "binding-secret"
+            - "x509"
+          redirect-uris:
+            - https://*~{app-api/app-uri}/**
+        role-collections:
+          - name: 'Incident Assistant Consultant (${space})'
+            description: 'Use incidents and suggestions'
+            role-template-references:
+              - '$XSAPPNAME.consultant'
+          - name: 'Incident Assistant Admin (${space})'
+            description: 'Generate embeddings'
+            role-template-references:
+              - '$XSAPPNAME.admin'
+    requires:
+      - name: app-api
+  - name: incident-assistant-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+  # Created manually in step 5. This deployment only binds to it
+  - name: incident-assistant-aicore
+    type: org.cloudfoundry.existing-service

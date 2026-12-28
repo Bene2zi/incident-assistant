@@ -1,0 +1,31 @@
+{
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.consultant",
+      "description": "Use incidents and suggestions"
+    },
+    {
+      "name": "$XSAPPNAME.admin",
+      "description": "Generate embeddings"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "consultant",
+      "description": "Use incidents and suggestions",
+      "scope-references": [
+        "$XSAPPNAME.consultant"
+      ],
+      "attribute-references": []
+    },
+    {
+      "name": "admin",
+      "description": "Generate embeddings",
+      "scope-references": [
+        "$XSAPPNAME.admin"
+      ],
+      "attribute-references": []
+    }
+  ]
+}

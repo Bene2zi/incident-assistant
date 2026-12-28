@@ -1,12 +1,14 @@
 import { readFile } from 'node:fs/promises'
 
 const BASE_URL = process.env.BASE_URL ?? 'http://localhost:4004'
+// alice is a mock user that exists only in development
+const headers = { Authorization: `Basic ${btoa('alice:')}` }
 const questions = JSON.parse(await readFile(new URL('../test/questions.json', import.meta.url), 'utf8'))
 
 // Calls the semantic search of the running CAP server
 async function findSimilar(text) {
   const literal = encodeURIComponent(`'${text.replaceAll("'", "''")}'`)
-  const response = await fetch(`${BASE_URL}/odata/v4/incident/findSimilar(text=@t,top=3)?@t=${literal}`)
+  const response = await fetch(`${BASE_URL}/odata/v4/incident/findSimilar(text=@t,top=3)?@t=${literal}`, { headers })
   if (!response.ok) throw new Error(`HTTP ${response.status}: ${await response.text()}`)
   return (await response.json()).value
 }

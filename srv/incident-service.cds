@@ -1,6 +1,8 @@
 using { bene2zi.kb as kb } from '../db/schema';
 
-// Exposes incidents without the technical vector column
+// Exposes incidents without the technical vector column.
+// Only consultants have access, because suggestions generate costs
+@requires: 'consultant'
 service IncidentService {
   @odata.draft.enabled
   entity Incidents as projection on kb.Incidents excluding { embedding }
