@@ -4,6 +4,8 @@ A personal proof of concept that suggests how to solve an SAP support incident, 
 
 Built with SAP CAP (Node.js), SAP HANA Cloud Vector Engine, SAP AI Core (generative AI hub) and SAP Fiori elements. It runs on SAP BTP, Cloud Foundry.
 
+Watch the 90-second demo https://youtu.be/qPTKcpeRvkg
+
 ## The problem
 
 Support teams solve the same problem more than once, because the earlier solution is described in different words. A keyword search for "supplier did not get paid" does not find "Vendor excluded from automatic payment run". A search by meaning does.
